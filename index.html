@@ -1,0 +1,83 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سلفنا</title>
+<meta name="claude:search" content="ألغاز منطقية عربية للتعرف على السلف: يقرأ اللاعب بطاقات الأعلام ويرتب مقاعدهم بقرائن لا تذكر الأسماء، على ثلاث مراحل أولاها بسنوات الوفاة بمؤقت ومحاولات محدودة، للهاتف، بألوان بنية داكنة وخلفية جذور صغيرة.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{color:#efe2c8;font:14px/1.45 Tajawal,sans-serif;background:#34180f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23d8c3a0' stroke-opacity='.11' stroke-linecap='round'%3E%3Cpath stroke-width='1.6' d='M32 18v14'/%3E%3Cpath d='M32 22c-7-1-9-6-8-10 5 0 8 4 8 10c1-6 4-9 9-9 0 5-3 9-9 9M32 32c-1 7-8 6-10 14M32 32c1 7 8 6 10 14M32 32c2 6-2 10 0 18M25 39c-4 0-7 1-9 4M39 39c4 0 7 1 9 4'/%3E%3C/svg%3E")}
+main{max-width:480px;height:100%;margin:auto;padding:6px 10px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+button{font:inherit;color:#fff4dc;background:#6a2f1c;border:2px solid #ff9a5c;border-radius:8px;padding:6px;cursor:pointer}
+h1,h2{font-family:Amiri,serif;margin:0;text-align:center;line-height:1.5}
+.bar{display:flex;justify-content:space-between;background:#150d08;border-radius:8px;padding:2px 12px;font-size:20px;font-weight:700}
+.low{color:#ff6b4f;animation:p 1s infinite}@keyframes p{50%{opacity:.35}}
+progress{width:100%;height:8px;accent-color:#2fd3a5}
+.done{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:12px}.done span{background:#0f7f75;border-radius:4px}
+.goal{border:2px solid #ffc04d;background:#a8321f;border-radius:8px;padding:3px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.grid button{background:#fff0c9;color:#2a1b12;font-size:12px;padding:3px;border-color:transparent}.grid b{display:block;font-size:15px}
+.grid button.sel{border-color:#ff8a5c;background:#d9a27c}.grid button.used{opacity:.45}
+ul{margin:0;padding:5px 24px 5px 6px;background:#0f6f78;border-radius:8px;font-size:13px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.seats button{white-space:pre-line;min-height:48px;border-style:dashed;font-size:13px;padding:2px}
+.go{background:#d9481f;font-weight:700;font-size:17px}
+footer{margin-top:auto;text-align:center;font-size:11px;opacity:.75}
+.msg{min-height:40px;text-align:center;font-weight:700;border-radius:8px;padding:2px 6px}.bad{background:#d32f2f}
+.screen{margin:auto;text-align:center;width:100%;display:flex;flex-direction:column;gap:10px}.big{font-size:56px;line-height:1.2}
+</style></head><body><main></main><script>
+
+const S=[
+{n:"المرحلة 1",time:150,g:"ضع اسم كل واحد من سلفنا في مقعده. المقعد ١ في اليمين.",
+p:[["عبد الله بن مسعود","بالكوفة. «اتبعوا ولا تبتدعوا»"],["عبد الله بن عباس","بمكة. ترجمان القرآن"],["عبد الله بن عمر","بالمدينة. أخو أم المؤمنين حفصة"],["أبو هريرة","بالمدينة. أكثرهم رواية"]],
+c:["صاحبا المدينة في المقعدين الأخيرين.","أكثرهم رواية في طرف.","ترجمان القرآن ليس في طرف."]},
+{n:"المرحلة 2",time:150,g:"ضع اسم كل واحد من سلفنا في مقعد شيخه (انظر الأعلى).",
+p:[["علقمة بن قيس","فقيه، حسن الصوت بالقرآن"],["عطاء بن أبي رباح","مقدَّم في المناسك"],["نافع مولى ابن عمر","ثقة ثبت في الرواية"],["سعيد بن المسيب","ابن المسيب، من الفقهاء السبعة"]],
+c:["صاحب الصوت الحسن والمقدَّم في المناسك ليسا تحت شيخ مدني.","صاحب الصوت الحسن عن يمين المقدَّم في المناسك.","نافع يجلس بين المقدَّم في المناسك والمعدود في السبعة."]},
+{n:"المرحلة 3",time:120,g:"أكمل السلاسل بترتيب المقاعد نفسها.",
+p:[["إبراهيم النخعي","فقيه، يتوقى الشهرة"],["ابن جريج المكي","من أوائل المصنِّفين"],["مالك بن أنس","إمام دار الهجرة"],["ابن شهاب الزهري","مدني، من أوائل المدوِّنين"]],
+c:["المدنيان متجاوران.","المتوقي للشهرة في طرف.","المصنِّف ليس في طرف، وهو عن يمين المدنيَّين.","إمام دار الهجرة عن يمين المدوِّن."]},
+{n:"المرحلة 4",time:120,g:"رتّب أهل البصرة بحسب الوفاة، الأول في اليمين.",
+p:[["أنس بن مالك","صحابي، خادم النبي ﷺ"],["الحسن البصري","واعظ البصرة"],["محمد بن سيرين","إمام في الورع"],["قتادة السدوسي","حافظ، من تلاميذ الحسن"]],
+c:["الحافظ رحل بعد شيخه.","لم يرحل أحد بين الواعظ وإمام الورع، والواعظ أسبق.","خادم النبي ﷺ رحل قبل الواعظ."]},
+{g:"ضع اسم كل واحد من سلفنا عند سنة وفاته.",y:["68هـ","110هـ","161هـ","204هـ"],
+p:[["عبد الله بن عباس","من طبقة الصحابة"],["الحسن البصري","من طبقة التابعين"],["سفيان الثوري","أمير المؤمنين في الحديث"],["محمد بن إدريس الشافعي","صاحب الرسالة"]],time:150,
+c:["بين وفاة صاحب الرسالة ووفاة أمير المؤمنين في الحديث 43 سنة.","أمير المؤمنين في الحديث رحل قبل صاحب الرسالة.","الصحابي رحل قبل التابعي."]},
+{g:"ضع اسم كل واحد من سلفنا عند سنة وفاته.",y:["13هـ","94هـ","179هـ","241هـ"],
+p:[["أبو بكر الصديق","من طبقة الصحابة"],["سعيد بن المسيب","من طبقة التابعين"],["مالك بن أنس","صاحب الموطأ"],["أحمد بن حنبل","صاحب المسند"]],time:150,
+c:["بين وفاة التابعي ووفاة صاحب الموطأ 85 سنة.","التابعي رحل قبل صاحب الموطأ.","صاحب المسند رحل بعد الخليفة الأول."]}];
+let i=0,put,sel,left,s,t,score=0,bonus=0,G=[[4,5],[0,1,2],[3]],g=0;
+const M=document.querySelector("main"),$=q=>M.querySelector(q);
+const el=(t,x,c)=>Object.assign(document.createElement(t),{textContent:x||"",className:c||""});
+const btn=(x,f,c)=>{const b=el("button",x,c);b.onclick=f;return b};
+const foot=()=>el("footer","من فِطْرَة By fitt_raah");
+function screen(...x){clearInterval(t);const d=el("div","","screen");d.append(...x);M.replaceChildren(d,foot())}
+function home(){score=0;bonus=0;const d=el("div","","grid");
+d.append(...G.map((x,k)=>btn("المرحلة "+k,()=>{g=k;score=0;play(x[0])},"go")));
+screen(el("h1","سلفنا"),el("div","اختر المرحلة"),d)}
+const chain=k=>{const d=el("div","","done");d.append(...S[k].p.map(p=>el("span",p[0])));return d};
+function play(k){i=k;put=[null,null,null,null];sel=null;left=3;s=S[k].time+bonus;const l=S[k];
+M.innerHTML='<div class="bar"><span id="tm"></span><span id="hp"></span></div><progress></progress>';
+M.append(...G[g].filter(j=>j<k).map(chain),el("div",l.g,"goal"),el("div","","grid"),el("ul"),el("div","","seats"),btn("✅ تحقّق",check,"go"),el("div","اختر اسمًا ثم مقعده","msg"),foot());
+$("ul").append(...l.c.map(c=>el("li",c)));$("progress").max=s;draw();hud();
+t=setInterval(()=>{s--;hud();if(!s){if(!--left)return fail("⌛","انتهى الوقت ونفدت المحاولات");s=S[i].time;hud();say("⌛ انتهى الوقت وذهبت محاولة. ترتيبك محفوظ، واصل!")}},1000)}
+function hud(){$("#tm").textContent="⏱ "+s;$("#tm").className=s<=30?"low":"";$("#hp").textContent="❤️".repeat(left)+"🤍".repeat(3-left);$("progress").value=s}
+function draw(){const l=S[i];
+$(".grid").replaceChildren(...[2,0,3,1].map(j=>{const[n,d]=l.p[j],b=btn("",()=>{sel=n;draw()},sel==n?"sel":put.includes(n)?"used":"");b.append(el("b",n),d);return b}));
+$(".seats").replaceChildren(...put.map((v,k)=>btn(S[i].y?(v?v+"\n":"")+S[i].y[k]:v||String(k+1),()=>{if(sel){put=put.map(x=>x==sel?null:x);put[k]=sel;sel=null}else put[k]=null;draw()})))}
+function say(x){const m=$(".msg");m.textContent=x;m.className="msg bad"}
+function check(){if(put.includes(null))return say("أكمل المقاعد أولًا");
+const r=put.filter((v,k)=>v==S[i].p[k][0]).length;
+if(r==4)return win();
+if(!--left)return fail("💔","نفدت المحاولات");
+hud();say("❌ الصحيح "+r+" من 4. "+(r>1?"اقتربت!":"لا بأس، امتحن ترتيبك بكل قرينة."))}
+function win(){const pts=s*2+left*50;score+=pts;const next=G[g][G[g].indexOf(i)+1];
+if(next!==undefined)return screen(el("h2","✅ أحسنت!"),chain(i),btn("تابع المرحلة",()=>play(next),"go"),btn("خروج",home));
+bonus=0;const reply=el("div","كيف وجدتها؟"),row=el("div","","seats");
+row.style.gridTemplateColumns="repeat(3,1fr)";
+row.append(...[["سهلة","رائع! القادمة تنتظر ذكاءك."],["مناسبة","أنت على الطريق، واصل!"],["صعبة","ثبتَّ مع صعوبتها! لك 30 ثانية إضافية في المرحلة التالية."]].map(([a,b],n)=>btn(a,()=>{reply.textContent=b;bonus=n==2?30:0})));
+const more=g+1<G.length;
+screen(el("h2","🏆 اللهم بارك! أتممت المرحلة "+g),...G[g].map(chain),el("h2","⭐ "+score),reply,row,
+...(more?[btn("المرحلة "+(g+1),()=>{g++;score=0;play(G[g][0])},"go")]:[]),btn("اختيار المرحلة",home))}
+function fail(icon,x){screen(el("h2",icon+" "+x),el("div","عرفتَ القرائن الآن، والمحاولة القادمة أقوى."),btn("أعد المرحلة",()=>play(i),"go"),btn("اختيار المرحلة",home))}
+home();
+</script></body></html>
