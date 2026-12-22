@@ -43,6 +43,8 @@ ul{background:#3b2314;color:#f6eedb}.done span{background:#8a5a3b;color:#fff}
 .athar{background:#3b2314;color:#f6eedb;border:0;border-radius:12px;padding:14px;text-align:right;position:relative}
 .athar b{display:block;color:#e8a77f;font:700 20px Amiri,serif;margin-bottom:4px}
 .athar div{font:700 24px/2 Amiri,serif;color:#fff4dc}.athar small{display:block;margin-top:6px;font-size:13px;opacity:.8}
+.top{display:flex;justify-content:space-between;align-items:center}.top button{padding:3px 10px;font-size:15px}.top b{font-size:18px}
+.note{background:#3b2314;color:#f6eedb;border-radius:10px;padding:10px;font-weight:700}
 </style></head><body><main></main><script>
 
 const S=[
@@ -95,9 +97,9 @@ const A=[["عبد الله بن مسعود رضي الله عنه يقول:","إ
 const ath=k=>{const d=el("div","","athar");d.append(el("b",A[k][0]),el("div","«"+A[k][1]+"»"),el("small",A[k][2]));return d};
 const chain=k=>{const d=el("div","","done");d.append(...S[k].p.map(p=>el("span",p[0])));return d};
 function play(k){i=k;put=[null,null,null,null];sel=null;left=3;s=S[k].time+bonus;const l=S[k];
-M.innerHTML='<div class="bar"><span id="tm"></span><span id="hp"></span></div><progress></progress>';
+M.innerHTML='<div class="bar"><span id="tm"></span><span id="hp"></span></div><progress></progress><div class="top"><button id="ex">✖ الرئيسية</button><b id="rd"></b></div>';
 M.append(...G[g].filter(j=>j<k).map(chain),el("div",l.g,"goal"),el("div","","grid"),el("ul"),el("div","","seats"),btn("✅ تحقّق",check,"go"),el("div","اختر اسمًا ثم مقعده","msg"),foot());
-$("ul").append(...l.c.map(c=>el("li",c)));$("progress").max=s;draw();hud();
+$("ul").append(...l.c.map(c=>el("li",c)));$("#ex").onclick=home;$("#rd").textContent="المرحلة "+g+" · الجولة "+(G[g].indexOf(k)+1)+" من "+G[g].length;$("progress").max=s;draw();hud();
 t=setInterval(()=>{s--;hud();if(!s){if(!--left)return fail("⌛","انتهى الوقت ونفدت المحاولات");s=S[i].time;hud();say("⌛ انتهى الوقت وذهبت محاولة. ترتيبك محفوظ، واصل!")}},1000)}
 function hud(){$("#tm").textContent="⏱ "+s;$("#tm").className=s<=30?"low":"";$("#hp").textContent="❤️".repeat(left)+"🤍".repeat(3-left);$("progress").value=s}
 function draw(){const l=S[i];
@@ -110,10 +112,11 @@ if(r==4)return win();
 if(!--left)return fail("💔","نفدت المحاولات");
 hud();say("❌ الصحيح "+r+" من 4. "+(r>1?"اقتربت!":"لا بأس، امتحن ترتيبك بكل قرينة."))}
 function win(){const pts=s*2+left*50;score+=pts;const next=G[g][G[g].indexOf(i)+1];
-if(next!==undefined)return screen(Object.assign(el("h2","✅ أحسنت!"),{className:"ok"}),chain(i),ath(i),btn("تابع المرحلة",()=>play(next),"go"),btn("خروج",home));
+if(next!==undefined)return screen(Object.assign(el("h2","✅ أحسنت!"),{className:"ok"}),chain(i),ath(i),el("div","أتممتَ الجولة "+(G[g].indexOf(i)+1)+" من "+G[g].length),btn("الجولة "+(G[g].indexOf(i)+2),()=>play(next),"go"),btn("الرئيسية",home));
 const more=g+1<G.length;
 screen(el("h2","🏆 اللهم بارك! أتممت المرحلة "+g),...G[g].map(chain),ath(i),el("h2","⭐ "+score),
-...(more?[btn("المرحلة "+(g+1),()=>{g++;score=0;play(G[g][0])},"go")]:[]),btn("اختيار المرحلة",home))}
+...(g==2?[el("div","تمّت المراحل التمهيدية. ستدخل الآن المراحل التأسيسية، وهي أشدّ قرائن وأقصر وقتًا.","note")]:[]),
+...(more?[btn(g==2?"ادخل المراحل التأسيسية":"المرحلة "+(g+1),()=>{g++;score=0;play(G[g][0])},"go")]:[]),btn("الرئيسية",home))}
 function fail(icon,x){screen(Object.assign(el("h2",icon+" "+x),{className:"no"}),el("div","عرفتَ القرائن الآن، والمحاولة القادمة أقوى."),btn("أعد المرحلة",()=>play(i),"go"),btn("اختيار المرحلة",home))}
 home();
 </script></body></html>
