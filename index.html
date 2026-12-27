@@ -258,7 +258,7 @@ doneSt[m-1]=1,save();prog[m]=0;save();
 screen(el("div","أتممتَ المرحلة "+m,"win"),el("div","بارك الله فيك، وزادك ربُّنا علمًا.","note"),...(m==10?[el("div","مَن أخذ عن مَن؟","qq"),legend(),tree(),el("small","هذه بعض طرق الأخذ لا كلها.")]:[btn("المرحلة 10",()=>gate(10),"go")]),btn("⌂",home,"homebtn"))}
 // رابط النشر: ضع هنا رابط اللعبة بعد رفعها، وإلا استُعمل رابط الصفحة الحالي
 const GAME_URL="";
-function shareBtn(){const q=btn("نشر اللعبة",async()=>{const url=GAME_URL||(location.protocol.startsWith("http")?location.href.split("#")[0]:""),say=t=>{q.lastChild.textContent=t;setTimeout(()=>q.lastChild.textContent="نشر اللعبة",2500)};
+function shareBtn(){const q=btn("نشر اللعبة",async()=>{const url=GAME_URL||(location.protocol.startsWith("http")?location.origin+location.pathname.replace(/index(__\d+_)?\.html$/,m=>m=="index.html"?"":m):""),say=t=>{q.lastChild.textContent=t;setTimeout(()=>q.lastChild.textContent="نشر اللعبة",2500)};
 if(!url)return say("ارفع اللعبة أولًا ليكون لها رابط");
 if(navigator.share)try{return await navigator.share({title:"هُمُ القَوْمُ",url})}catch(e){if(e.name=="AbortError")return}
 try{await navigator.clipboard.writeText(url)}catch(e){const a=document.createElement("textarea");a.value=url;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return say("تعذّر النسخ")}
