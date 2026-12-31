@@ -135,6 +135,39 @@ button.opt.bad:disabled{opacity:1;background:#c62828;border-color:#8e1b1b;color:
 button.opt.yes{opacity:1}
 .map~.athar>div{font-size:18px;line-height:1.8}
 .map~.athar>b{font-size:15px}
+.own .lane span.slot{cursor:pointer}.own .lane span.slot.w{background:#c62828;color:#fff;border-color:#8e1b1b}
+button.who{flex:1;min-width:30%;display:flex;flex-direction:column;background:#fff8e6;color:#2a1b12;border:2px solid #80462f;border-radius:10px;font:inherit;padding:4px}
+button.who b{font-size:14px}button.who small{font-size:11px}button.who.on{background:#ecd9b8;border-color:#55321f;box-shadow:0 0 0 3px #95573c}
+ul li.lit{background:#ffd23f;color:#2a1b12;border-radius:6px}
+.grid button.go.door:not(.fin):not(.lock){background:#95573c;border:2px solid #55321f;padding:14px 4px}
+.own .lane span.slot.g{background:#2e7d32;border-color:#1b5e20;color:#fff}
+.own .lane span.slot.w{background:#c62828;border-color:#8e1b1b;color:#fff;opacity:1}
+.own span.slot.g,.own span.slot.w{flex-direction:column}
+.own span.slot.g::selection{background:none}
+.own .lane span.slot.g:not(:first-child){outline:2px solid #2e7d32}
+.athar>b{line-height:1.8}
+.map .lane.dim{opacity:.28}.map .lane.cur span{box-shadow:0 0 0 3px #ffd23f}
+.map~.athar>b{font-size:15px;line-height:1.7}.map~.athar>div{font-size:19px;line-height:1.85}
+.screen>.map{margin-bottom:4px}
+.lane i{font-style:normal;text-align:center;color:var(--c);font-size:20px;font-weight:700;line-height:1}
+.lane em{font-style:normal;text-align:center;font-size:12px;border:2px dashed var(--c);border-radius:10px;padding:2px}
+.own .lane span{flex-direction:column}
+.own .lane span small{display:block;margin:2px 0 0;font-size:11px;font-weight:400;line-height:1.3;color:inherit;opacity:.9}
+.own .lane u{text-decoration:none;display:block;margin-top:3px;font-size:10px;font-weight:700;border-radius:6px;padding:0 6px;background:#3b2314;color:#ffe29a}
+.own.mini .lane span small{display:none}
+button.who small{font-size:12px;line-height:1.45}button.who u{text-decoration:none;font-size:10px;font-weight:700;color:#80462f}
+button.who{min-width:46%}
+ul li.lit::marker{color:#ffd23f;font-weight:700}
+.grid button.go.lock{background:#a39089!important;border:2px solid #8b7b75!important;box-shadow:none!important}
+.grid button.go.door.gate:not(.fin):not(.lock){grid-column:1/-1;position:relative;padding:14px 4px;color:#ffe29a;border:3px solid #d4a94f;border-radius:14px;outline:2px solid #3b2314;outline-offset:3px;background:linear-gradient(160deg,#8a4a30,#5c2f1e);box-shadow:inset 0 0 0 4px rgba(59,35,20,.55),inset 0 0 0 5px #d4a94f;margin:4px 7px}
+.grid button.go.door.gate:nth-child(2):not(.fin):not(.lock){background:linear-gradient(160deg,#2f6a55,#173f33)}
+.grid button.gate::before,.grid button.gate::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border:2px solid #d4a94f;transform:rotate(45deg)}
+.grid button.gate::before{right:18px}.grid button.gate::after{left:18px}
+.grid button.gate b{font-size:23px}
+.note.warn.rule1{font-size:13px;padding:4px 8px}
+.rowh{width:100%;font-size:13px;font-weight:700;text-align:center;background:#3b2314;color:#ffe29a;border-radius:8px;padding:3px}
+button.who.r1{border-style:dashed}
+button.go.isgo{flex:none;background:#7d6247;color:#f6e7c4;border:2px solid #4f3b28;box-shadow:inset 0 0 0 1px rgba(246,231,196,.4)}
 </style></head><body><main></main><script>
 
 const S=[
@@ -252,9 +285,9 @@ if(o==right){done=1;b.classList.add("yes");say.textContent="أحسنت.";setTime
 else{b.disabled=true;b.classList.add("bad");left--;hp.innerHTML=[0,1,2].map(k=>HEART(k<left)).join("");say.textContent="ليس هذا.";
 if(!left){done=1;screen(el("div","نفدت المحاولات","win"),el("div","عُد إلى المراحل الماضية فراجِعها، ثم أعد هذه الجولة.","note"),btn("أعد الجولة",()=>gate(m),"go"),btn("⌂",home,"homebtn"))}}},"opt");box.append(b)});
 screen(el("div","الجولة "+(r+1)+"، السؤال "+(n+1)+" من "+list.length,"note"),hp,el("div",q,"qq"),box,say,btn("⌂",home,"homebtn"))}
-function finish(m,r){prog[m]=r+1;save();
+function finish(m,r){prog[m]=r+1;
 if(r<QZ[m].length-1)return screen(el("div","أتممتَ الجولة "+(r+1),"win"),btn("الجولة "+(r+2),()=>gate(m),"go"),btn("⌂",home,"homebtn"));
-doneSt[m-1]=1,save();prog[m]=0;save();
+doneSt[m-1]=1;prog[m]=0;
 screen(el("div","أتممتَ المرحلة "+m,"win"),el("div","بارك الله فيك، وزادك ربُّنا علمًا.","note"),...(m==10?[el("div","مَن أخذ عن مَن؟","qq"),legend(),tree(),el("small","هذه بعض طرق الأخذ لا كلها.")]:[btn("المرحلة 10",()=>gate(10),"go")]),btn("⌂",home,"homebtn"))}
 // رابط النشر: ضع هنا رابط اللعبة بعد رفعها، وإلا استُعمل رابط الصفحة الحالي
 const GAME_URL="";
@@ -264,15 +297,12 @@ if(navigator.share)try{return await navigator.share({title:"هُمُ القَو�
 try{await navigator.clipboard.writeText(url)}catch(e){const a=document.createElement("textarea");a.value=url;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return say("تعذّر النسخ")}
 say("نُسخ الرابط")},"share");
 q.textContent="";q.insertAdjacentHTML("afterbegin",'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>');q.append(el("span","نشر اللعبة"));return q}
-// حفظ التقدم في متصفح اللاعب
-const KEY="hum-alqawm";
-function save(){try{localStorage.setItem(KEY,JSON.stringify({done:doneSt,prog}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){Object.assign(doneSt,d.done);Object.assign(prog,d.prog)}}catch(e){}}
-load();
-function home(){score=0;pz=0;const list=el("div","","grid");list.append(...G.map((x,k)=>{const q=btn("",()=>{g=k;score=0;play(G[k][0])},"go"+(k<6?" soft":"")+(doneSt[k]?" fin":""));q.append(el("b",nm(k)));return q}));[9,10].forEach(m=>{const q=btn("",()=>gate(m),"go"+(doneSt[m-1]?" fin":""));q.append(el("b","المرحلة "+m));list.append(q)});
-const h=el("div","","hadith");
+function hadithBox(){const h=el("div","","hadith");
 h.append(el("b","قال رسول الله ﷺ: «عَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ، عَضُّوا عَلَيْهَا بِالنَّوَاجِذِ»"),el("small","رواه أبو داود (4607)، والترمذي (2676) وقال: حسن صحيح، وابن ماجه (42)، وأحمد، من حديث العرباض بن سارية رضي الله عنه."));
-screen(el("h1","هُمُ القَوْمُ"),h,list,shareBtn())}
+return h}
+function home(){score=0;pz=0;const list=el("div","","grid");list.append(...G.map((x,k)=>{const q=btn("",()=>{g=k;score=0;play(G[k][0])},"go"+(k<6?" soft":"")+(doneSt[k]?" fin":""));q.append(el("b",nm(k)));return q}));[9,10].forEach(m=>{const q=btn("",()=>gate(m),"go"+(doneSt[m-1]?" fin":""));q.append(el("b","المرحلة "+m));list.append(q)});
+const h=hadithBox();
+screen(el("h1","هُمُ القَوْمُ"),h,list,btn("الأجزاء",doors,"tips aid"))}
 const A=[["عبد الله بن مسعود رضي الله عنه يقول:","إن الله نظر في قلوب العباد فوجد قلب محمد ﷺ خير قلوب العباد، ثم نظر في قلوب العباد بعده فوجد قلوب أصحابه خير قلوب العباد، فجعلهم وزراء نبيه، يقاتلون على دينه.","رواه أحمد في «المسند» (3600)، والآجري في «الشريعة» (1146)."],
 ["عبد الله بن عمر رضي الله عنهما يقول:","لا تسبوا أصحاب محمد ﷺ، فلمقام أحدهم ساعة خير من عمل أحدكم عمره.","رواه أحمد في «فضائل الصحابة» (15)، وابن ماجه (162)."],
 ["ميمون بن مهران رحمه الله يقول:","ثلاث ارفضوهن: سب أصحاب محمد ﷺ، والنظر في النجوم، والنظر في القدر.","رواه أحمد في «فضائل الصحابة» (19) برواية ابنه عبد الله."],
@@ -338,11 +368,69 @@ if(S[i].why&&bad>=0){const h=$(".hint");h.textContent=WHICH[S[i].ty[bad]].map(n=
 function win(){F[i]=0;score+=s*2+left*50;const idx=G[g].indexOf(i),next=G[g][idx+1];
 const ban=x=>el("div",x,"win");
 if(next!==undefined)return screen(ban("أصبتَ، أحسنتَ"),...(isMap()?[map(idx+1,1),ath(i)]:[line(i),ath(i)]),el("div",dots(idx+1)+"   "+(idx+1)+" من "+G[g].length,"dots"),btn("الجولة "+(idx+2),()=>play(next),"go"),btn("⌂",home,"homebtn"));
-doneSt[g]=1,save();const more=g+1<G.length,l=el("div","","learn");
+doneSt[g]=1;const more=g+1<G.length,l=el("div","","learn");
 l.append(el("div","الرصيد: "+score));
 screen(ban("اللهم بارك. أتممتَ "+nm(g)),...(isMap()?[map(3,1),ath(i)]:[line(i),ath(i)]),l,
 ...(more?[btn(nm(g+1),()=>{g++;score=0;play(G[g][0])},"go")]:[]),btn("⌂",home,"homebtn"))}
 function fail(c,x){if(c=="t")F[i]=(F[i]||0)+1;const h=HT[S[i].kind][Math.min(F[i]||1,3)-1];
 screen(el("div",x,"lose"),el("div",h,"hint on"),btn("عاوِد الجولة",()=>play(i),"go"),btn("⌂",home,"homebtn"));F[i]=0}
-home();
+// ===== الجزء الثاني، المرحلة 1: شجرتك (سلاسل المرحلة 5 نفسها) =====
+const ROOTS=["أنس بن مالك","جابر بن عبد الله","البراء بن عازب","عبد الله بن عمرو"],GEN=["أنس","جابر","البراء","عبد الله بن عمرو"];
+const LV=[["ثابت البناني","عمرو بن دينار","أبو إسحاق السبيعي","مسروق"],["حماد بن سلمة","سفيان بن عيينة","شعبة بن الحجاج","أبو وائل"]];
+const G0=["ثابت","عمرو بن دينار","أبي إسحاق","مسروق"];
+const INFO={"ثابت البناني": "مفتاح الخير", "عمرو بن دينار": "مَن لا أفقه منه", "أبو إسحاق السبيعي": "مذكِّر الناس بالأوائل", "مسروق": "أطلب الناس للعلم", "حماد بن سلمة": "مَن لا مزيد على عمله", "سفيان بن عيينة": "حافظ علم الحجاز", "شعبة بن الحجاج": "أمير المؤمنين في الحديث", "أبو وائل": "أعلم الكوفة بحديث ابن مسعود"};
+// ألقابهم من كلام السلف: العبارة وقائلها
+const SAY={"ثابت البناني": ["إن ثابتًا من مفاتيح الخير", "أنس بن مالك"], "عمرو بن دينار": ["ما رأيت أحدًا قط أفقه من عمرو بن دينار", "ابن أبي نجيح"], "أبو إسحاق السبيعي": ["كنتُ إذا رأيتُ أبا إسحاق ذكرتُ به الضربَ الأول", "المغيرة بن مقسم"], "مسروق": ["ما علمت أن أحدًا كان أطلب للعلم… من مسروق", "الشعبي"], "حماد بن سلمة": ["لو قيل لحماد بن سلمة: إنك تموت غدًا، ما قدر أن يزيد في العمل شيئًا", "عبد الرحمن بن مهدي"], "سفيان بن عيينة": ["لولا مالك وسفيان لذهب علم الحجاز", "الشافعي"], "شعبة بن الحجاج": ["شعبة أمير المؤمنين في الحديث", "سفيان الثوري"], "أبو وائل": ["قيل له: من أعلم أهل الكوفة بحديث عبد الله؟ قال: أبو وائل", "أبو عبيدة بن عبد الله بن مسعود"]};
+// القرائن تذكر كل تابعي بخصلته لا باسمه
+const SF=LV.map(r=>r.map(n=>INFO[n]));
+Object.assign(DY,{"أنس بن مالك":"93","جابر بن عبد الله":"78","البراء بن عازب":"72","عبد الله بن عمرو":"~65","ثابت البناني":"~127","عمرو بن دينار":"126","أبو إسحاق السبيعي":"127","مسروق":"~63","أبو وائل":"~82","حماد بن سلمة":"167","سفيان بن عيينة":"198","شعبة بن الحجاج":"160","الشعبي":"~104"});
+const DATA=[{"c":[["yes",[0,0,0],[0,0,0]],["no",[0,2,1],[0,2,1]],["no",[0,3,1],[0,3,1]],["no",[0,3,2],[0,3,2]]],"p":[[[1],[],[[0,0,0]]],[[2,3],[],[[0,1,1]]],[[4],[],[[0,3,3],[0,2,2]]]],"e":["القرينة 1 صريحة: مفتاح الخير تحت أنس. فابحث في الأسماء عمّن قيل فيه ذلك.","بالقرينتين 2 و3: لا مذكِّر الناس بالأوائل ولا أطلب الناس للعلم تحت جابر. فلم يبق لجابر إلا مَن لا أفقه منه.","بالقرينة 4: أطلب الناس للعلم ليس تحت البراء، فهو تحت عبد الله بن عمرو، ويبقى البراء لمذكِّر الناس بالأوائل."]},{"c":[["xor",[1,2,0],[1,2,2]],["if",[1,2,2],[1,3,3]],["no",[1,2,0],[1,2,0]],["no",[1,0,1],[1,0,1]]],"p":[[[1,3],[],[[1,2,2]]],[[2],[],[[1,3,3]]],[[4],[],[[1,0,0],[1,1,1]]]]},{"c":[["yes",[0,1,1],[0,1,1]],["if",[0,1,1],[2,1,1]],["xor",[0,0,0],[0,3,0]],["no",[0,3,0],[0,3,0]],["if",[0,0,0],[2,0,0]],["no",[0,3,2],[0,3,2]],["no",[2,3,2],[2,3,2]]],"p":[[[1],[],[[0,1,1]]],[[2],[],[[1,1,1]]],[[3,4],[],[[0,0,0]]],[[5],[],[[1,0,0]]],[[6],[],[[0,3,3],[0,2,2]]],[[7],[],[[1,3,3],[1,2,2]]]]}],TITLES=["دورك: الصف الأول","دورك","الشجرة كلها"],OPEN=[[0],[1],[0,1]];
+DY["نافع"]="117";DY["ابن جريج"]="150";
+// صفحة مراحل الجزء الثاني
+function menu2(){clearInterval(t);const list=el("div","","grid"),q=btn("",()=>part(0),"go door");q.append(el("b","المرحلة 1"));list.append(q);
+const lock=btn("",null,"go lock");lock.disabled=true;lock.append(el("b","المرحلة 2"),el("span","قريبًا"));lock.lastChild.insertAdjacentHTML("afterbegin",'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:4px"><path d="M6 3h12M6 21h12M8 3v3c0 3 4 4 4 6s-4 3-4 6v3M16 3v3c0 3-4 4-4 6s4 3 4 6v3"/></svg>');list.append(lock);screen(el("h1","هُمُ القَوْمُ"),hadithBox(),list,btn("الأجزاء",doors,"tips aid"))}
+function doors(){clearInterval(t);const list=el("div","","grid");[["الجزء الأول",home],["الجزء الثاني",menu2]].forEach(([n,f])=>{const q=btn("",f,"go door gate");q.append(el("b",n));list.append(q)});screen(el("h1","هُمُ القَوْمُ"),hadithBox(),list,shareBtn())}
+function grown(depth,open,put,bad,tap,years){const d=el("div","","map own"),name=n=>years&&DY[n]?n+"\n"+yr(n):n;
+ROOTS.forEach((root,c)=>{const l=el("div","","lane l"+c);const top=el("span",name(root));top.append(el("u","صحابي"));l.append(top);
+for(let r=0;r<depth;r++){const o=open.includes(r),v=o?put[r+"-"+c]:LV[r][c],x=el("span",v?name(v):"؟",v?"":"no");if(o&&v&&(bad.includes(r+"-"+c)||bad.ok&&bad.ok.includes(r+"-"+c)))x.textContent+=bad.includes(r+"-"+c)?" ✕":" ✓";if(v&&INFO[v])x.append(el("small",INFO[v]),el("u",["حماد بن سلمة","سفيان بن عيينة","شعبة بن الحجاج"].includes(v)?"تابع تابعي":"تابعي"));if(o){x.classList.add("slot");if(bad.includes(r+"-"+c))x.classList.add("w");if(bad.ok&&bad.ok.includes(r+"-"+c))x.classList.add("g");x.onclick=()=>tap(r,c)}l.append(x)}d.append(l)});return d}
+// الإسناد كما ورد في الكتاب، ثم المتن وتخريجه
+const ISNAD=[["…… عن حماد بن سلمة، عن ثابت، عن أنس بن مالك رضي الله عنه قال: قال رسول الله ﷺ:","حُفَّتِ الجنةُ بالمكارهِ، وحُفَّتِ النارُ بالشهواتِ.","رواه أحمد في «المسند» (12559)، ومسلم (2822) وقرن بثابتٍ حُميدًا."],
+["…… عن سفيان بن عيينة، عن عمرو بن دينار، عن جابر بن عبد الله رضي الله عنهما قال: قال لنا رسول الله ﷺ يوم الحديبية:","أنتم خيرُ أهلِ الأرض. قال جابر: وكنا ألفًا وأربعَ مئة.","رواه البخاري (4154)، ومسلم (1856) بنحوه."],
+["…… عن شعبة، عن أبي إسحاق، عن البراء بن عازب رضي الله عنهما قال:","كان النبي ﷺ مربوعًا، بعيدَ ما بين المنكبين، له شعرٌ يبلغ شحمةَ أذنه، رأيتُه في حُلَّةٍ حمراء، لم أرَ شيئًا قطُّ أحسنَ منه.","رواه البخاري (3551)، ومسلم (2337)."],
+["…… عن أبي وائل، عن مسروق، عن عبد الله بن عمرو رضي الله عنهما قال:","لم يكن النبي ﷺ فاحشًا ولا متفحِّشًا، وكان يقول: «إن من خياركم أحسنَكم أخلاقًا».","رواه البخاري (3559)، ومسلم (2321)."]];
+function isnad(n){const [chain,text,src]=ISNAD[n],d=el("div","","athar");d.append(el("b",chain),el("div","«"+text+"»"),el("small",src));
+const tr=grown(2,[],{},[],null,false);tr.classList.add("mini");[...tr.children].forEach((l,c)=>{l.classList.add(c==n?"cur":"dim");if(c==n)l.append(el("i","⋮"),el("em","رواةٌ إلى المصنِّف"))});screen(el("div","الإسناد "+(n+1)+" من 4: سلسلةٌ بنيتَها","note"),tr,d,n<3?btn("التالي",()=>isnad(n+1),"go"):btn("مراحل الجزء الثاني",menu2,"go"),btn("⌂",menu2,"homebtn"))}
+function isnadBtn(){return btn("من الشجرة إلى الإسناد",()=>isnad(0),"go isgo")}
+function part(k,watch){if(k>2)return screen(el("div","اكتملت شجرتك","win"),el("div","بارك الله فيك؛ أقمتَ السلاسل الأربع بحسن استدلالك.","note"),grown(2,[],{},[],null,true),el("small","هذه بعض طرق الأخذ لا كلها.","fine"),isnadBtn(),btn("مراحل الجزء الثاني",menu2,"tips aid"));
+const R=DATA[k],open=OPEN[k],depth=k?2:1,demo=k==0&&!!watch;
+const V=n=>"أخذ ";
+const at=([l,s,c])=>l==0?SF[0][s]+" تحت "+GEN[c]:l==2||k==1?SF[1][s]+" تحت "+SF[0][c]:SF[1][s]+" في سلسلة "+GEN[c];
+const text=([t,a,b])=>t=="yes"?at(a)+".":t=="no"?"ليس "+at(a)+".":t=="if"?"إن كان "+at(a)+"، كان "+at(b)+".":t=="xor"?"واحد فقط صحيح: "+at(a)+"، أو "+at(b)+".":"يصحّ الأمران معًا أو لا يصحّ أيٌّ منهما: "+at(a)+"، و"+at(b)+".";
+const nums=a=>(a.length>1?"القرائن "+a.join(" و"):"القرينة "+a[0]),keys=open.flatMap(r=>[0,1,2,3].map(c=>r+"-"+c));
+let put={},sel=null,bad=[],step=0,done=false;
+const tree=el("div",""),list=el("ul",""),cards=el("div","","acts"),say=el("div","","note warn"),act=el("div","","acts");tree.style.width="100%";list.style.listStyle="decimal";list.append(...R.c.map(c=>el("li",text(c))));
+function draw(lit){tree.replaceChildren(grown(depth,open,put,bad,(r,c)=>{if(demo||done)return;const key=r+"-"+c;if(sel&&LV[r].includes(sel)){for(const x in put)if(put[x]==sel)delete put[x];put[key]=sel;sel=null}else delete put[key];bad=[];draw()}));
+cards.replaceChildren(...open.flatMap(r=>{const left=[1,3,0,2].map(i=>LV[r][i]).filter(n=>!Object.values(put).includes(n));if(!left.length)return [];
+return [...(k==2?[el("div",r?"أسماء الصف الثاني: لا يأخذون إلا عن أهل الصف الأول":"أسماء الصف الأول: لا يأخذون إلا عن الصحابة","rowh r"+r)]:[]),...left.map(n=>{const b=btn("",()=>{if(demo)return;sel=sel==n?null:n;draw()},"who r"+r+(sel==n?" on":""));b.append(el("b",n),el("small","«"+SAY[n][0]+"»"),el("u",SAY[n][1]));return b})]}));
+[...list.children].forEach((li,j)=>li.className=lit&&lit.includes(j+1)?"lit":"");
+}
+const next=()=>btn(k<2?"الجولة التالية":"شجرتك كاملة",()=>part(k+1),"go");
+if(demo){say.textContent="اضغط «التالي» وانظر كيف يوضع كل تلميذ تحت شيخه.";const b=btn("التالي",()=>{if(step==R.p.length)return part(0);const [g,out,forced]=R.p[step++];
+const no=out.filter(([l,s,c])=>!forced.some(f=>f[1]==s)).slice(0,2).map(a=>"لا يأخذ "+LV[a[0]][a[1]]+" عن "+GEN[a[2]]);
+say.textContent=R.e[step-1];forced.forEach(([l,s,c])=>put[l+"-"+c]=LV[l][s]);draw(g);if(step==R.p.length)b.textContent="الآن دورك"},"go");act.append(b,btn("أحلّها بنفسي",()=>part(0),"tips aid"))}
+else{say.textContent="اضغط اسمًا، ثم موضعه تحت شيخه.";act.append(btn("تحقّق",()=>{if(done)return;if(keys.some(x=>!put[x]))return void(say.textContent="بقي في الشجرة موضع خالٍ.");bad=keys.filter(x=>{const [r,c]=x.split("-");return put[x]!=LV[r][c]});bad.ok=keys.filter(x=>!bad.includes(x));
+if(bad.length){draw();say.textContent="الأخضر ✓ صواب، والأحمر ✕ خطأ. اضغط الأحمر لنزعه، وارجع إلى القرائن.";return}
+done=true;say.textContent="أصبتَ، ونمت شجرتك.";bad.ok=keys;draw();act.replaceChildren(next())},"go"));
+let n=0,lvl=0;
+// كل ضغطة خطوة واحدة: أيُّ القرائن، ثم ما يلزم منها
+const said=([l,m,c])=>l==0?SF[0][m]+" تحت "+GEN[c]:k==1?SF[1][m]+" تحت "+SF[0][c]:SF[1][m]+" في سلسلة "+GEN[c];
+const aid=btn("طلب أمارة",()=>{if(done)return;const placed=([l,m,c])=>put[l+"-"+c]==LV[l][m];
+while(n<R.p.length-1&&R.p[n][2].length&&R.p[n][2].every(placed)){n++;lvl=0}
+const [g,out,forced]=R.p[n];draw(g);
+if(!lvl){lvl=1;say.textContent="أمارة: انظر في "+nums(g)+".";aid.textContent="ماذا يلزم منها؟"}
+else{say.textContent=forced.length?"فيتعيّن: "+forced.map(said).join("، و")+".":"يسقط أن يكون "+said(out[0])+".";lvl=0;if(n<R.p.length-1)n++;aid.textContent="طلب أمارة"}},"tips aid");act.append(aid)}
+
+if(k==0&&!demo)act.append(btn("شاهِدْ حلًّا تجريبيًّا",()=>part(0,true),"tips demo"));
+draw();screen(el("div",demo?"حلٌّ تجريبي: شاهِدْ كيف تُفكّ":"المرحلة 1: "+TITLES[k],"note"),...(k==2?[el("div","القاعدة: كل تلميذ يأخذ عمّن في الصف الذي فوقه مباشرة، ولكل شيخ تلميذ واحد.","note warn rule1")]:[]),...(k==0&&!demo?[el("div","يمكنك أيضًا مشاهدة حلٍّ تجريبي من الزر الأصفر أسفل الشاشة.","note rule1 warn")]:[]),tree,list,cards,say,act,el("small","هذه بعض طرق الأخذ لا كلها؛ فقد يأخذ أحدهم عن غير من وُضع فوقه هنا.","fine"),btn("⌂",menu2,"homebtn"))}
+doors();
 </script></body></html>
