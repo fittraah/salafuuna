@@ -169,6 +169,11 @@ ul li.lit::marker{color:#ffd23f;font-weight:700}
 button.who.r1{border-style:dashed}
 button.go.isgo{flex:none;font-family:Amiri,serif;font-size:21px;font-weight:700;line-height:1.7;background:#6a2e1b;color:#f3d58c;border:2px solid #3a170c;border-radius:10px;box-shadow:inset 0 0 0 3px #6a2e1b,inset 0 0 0 4px #c9a45a,0 3px 0 #3a170c;text-shadow:0 1px 1px rgba(0,0,0,.5)}
 button.go.isgo:active{transform:translateY(2px)}
+.isn{display:flex;flex-direction:column;align-items:center;width:100%;gap:0;flex:none}.isn i{font-style:normal;font-size:12px;font-weight:700;color:#80462f;line-height:1.4}
+.isn button.slot2{width:72%;font:inherit;font-weight:700;font-size:15px;background:#fff8e6;color:#2a1b12;border:2px dashed #80462f;border-radius:9px;padding:3px}
+.isn button.g{background:#2e7d32;color:#fff;border-style:solid}.isn button.w{background:#c62828;color:#fff;border-style:solid}
+.fixed{width:72%;text-align:center;font-weight:700;font-size:15px;background:#3b2314;color:#f6e7c4;border-radius:9px;padding:3px}
+.isn u,.fixed u{display:block;text-decoration:none;font-size:10px;opacity:.85}
 </style></head><body><main></main><script>
 
 const S=[
@@ -387,9 +392,31 @@ const SF=LV.map(r=>r.map(n=>INFO[n]));
 Object.assign(DY,{"أنس بن مالك":"93","جابر بن عبد الله":"78","البراء بن عازب":"72","عبد الله بن عمرو":"~65","ثابت البناني":"~127","عمرو بن دينار":"126","أبو إسحاق السبيعي":"127","مسروق":"~63","أبو وائل":"~82","حماد بن سلمة":"167","سفيان بن عيينة":"198","شعبة بن الحجاج":"160","الشعبي":"~104"});
 const DATA=[{"c":[["yes",[0,0,0],[0,0,0]],["no",[0,2,1],[0,2,1]],["no",[0,3,1],[0,3,1]],["no",[0,3,2],[0,3,2]]],"p":[[[1],[],[[0,0,0]]],[[2,3],[],[[0,1,1]]],[[4],[],[[0,3,3],[0,2,2]]]],"e":["القرينة 1 صريحة: مفتاح الخير تحت أنس. فابحث في الأسماء عمّن قيل فيه ذلك.","بالقرينتين 2 و3: لا مذكِّر الناس بالأوائل ولا أطلب الناس للعلم تحت جابر. فلم يبق لجابر إلا مَن لا أفقه منه.","بالقرينة 4: أطلب الناس للعلم ليس تحت البراء، فهو تحت عبد الله بن عمرو، ويبقى البراء لمذكِّر الناس بالأوائل."]},{"c":[["xor",[1,2,0],[1,2,2]],["if",[1,2,2],[1,3,3]],["no",[1,2,0],[1,2,0]],["no",[1,0,1],[1,0,1]]],"p":[[[1,3],[],[[1,2,2]]],[[2],[],[[1,3,3]]],[[4],[],[[1,0,0],[1,1,1]]]]},{"c":[["yes",[0,1,1],[0,1,1]],["if",[0,1,1],[2,1,1]],["xor",[0,0,0],[0,3,0]],["no",[0,3,0],[0,3,0]],["if",[0,0,0],[2,0,0]],["no",[0,3,2],[0,3,2]],["no",[2,3,2],[2,3,2]]],"p":[[[1],[],[[0,1,1]]],[[2],[],[[1,1,1]]],[[3,4],[],[[0,0,0]]],[[5],[],[[1,0,0]]],[[6],[],[[0,3,3],[0,2,2]]],[[7],[],[[1,3,3],[1,2,2]]]]}],TITLES=["دورك: الصف الأول","دورك","الشجرة كلها"],OPEN=[[0],[1],[0,1]];
 DY["نافع"]="117";DY["ابن جريج"]="150";
+// ===== الجزء الثاني، المرحلة 2: اقرأ الإسناد =====
+const WHO={"آدم بن أبي إياس": "من شيوخ البخاري، نزيل عسقلان", "شعبة": "أمير المؤمنين في الحديث، من البصرة", "عمرو بن مرة": "من ثقات الكوفة وعبّادها", "مرة الهمداني": "عابد كوفي، يلقّب «مرة الطيّب»", "عبد الله بن مسعود": "من كبار فقهاء الصحابة وقرّائهم", "سفيان الثوري": "إمام أهل الكوفة في الحديث", "الأعمش": "محدّث الكوفة ومقرئها", "إبراهيم النخعي": "فقيه الكوفة", "عابس بن ربيعة": "كوفي أدرك الجاهلية، وروى عن عمر", "عمر بن الخطاب": "ثاني الخلفاء الراشدين", "أيوب السختياني": "من أئمة البصرة", "محمد بن سيرين": "إمام بصري مشهور بالورع", "عبيدة السلماني": "أسلم في حياة النبي ﷺ ولم يره، وصحب عليًّا", "علي بن أبي طالب": "رابع الخلفاء الراشدين", "محمد بن كثير": "من شيوخ البخاري", "علي بن الجعد": "من شيوخ البخاري"};
+const E=[{"n": ["آدم بن أبي إياس", "شعبة", "عمرو بن مرة", "مرة الهمداني", "عبد الله بن مسعود"], "t": ["أخذ عن أتباع التابعين", "من أتباع التابعين", "تابعي", "تابعي", "صحابي"], "fix": "", "who": "عبد الله بن مسعود", "isn": "حدثنا آدم بن أبي إياس، حدثنا شعبة، أخبرنا عمرو بن مرة، سمعت مرة الهمداني يقول: قال عبد الله:", "m": "إن أحسن الحديث كتاب الله، وأحسن الهدي هدي محمد ﷺ، وشر الأمور محدثاتها.", "src": "رواه البخاري (7277).", "les": "ماذا نتبع؟ كتاب الله وهدي نبيه ﷺ.", "c": [["xor", ["ad", 0, 1], ["up", 4, 1]], ["xor", ["ad", 3, 1], ["up", 2, 3]], ["xor", ["up", 3, 4], ["ad", 3, 2]], ["if", ["up", 2, 1], ["ad", 2, 4]]]}, {"n": ["سفيان الثوري", "الأعمش", "إبراهيم النخعي", "عابس بن ربيعة", "عمر بن الخطاب"], "t": ["من أتباع التابعين", "تابعي", "تابعي", "تابعي", "صحابي"], "fix": "محمد بن كثير", "who": "عمر بن الخطاب", "isn": "حدثنا محمد بن كثير، أخبرنا سفيان، عن الأعمش، عن إبراهيم، عن عابس بن ربيعة، عن عمر رضي الله عنه أنه جاء إلى الحجر الأسود فقبّله فقال:", "m": "إني أعلم أنك حجر لا تضر ولا تنفع، ولولا أني رأيت النبي ﷺ يقبّلك ما قبّلتك.", "src": "رواه البخاري (1597).", "les": "كيف نتبع؟ نقتدي ولو لم تظهر لنا الحكمة.", "c": [["xor", ["ad", 4, 0], ["up", 0, 1]], ["xor", ["up", 3, 1], ["ad", 2, 3]], ["xor", ["ad", 2, 3], ["up", 4, 3]], ["xor", ["up", 2, 3], ["up", 1, 0]], ["xor", ["ad", 4, 0], ["up", 1, 2]]]}, {"n": ["شعبة", "أيوب السختياني", "محمد بن سيرين", "عبيدة السلماني", "علي بن أبي طالب"], "t": ["من أتباع التابعين", "تابعي", "تابعي", "تابعي", "صحابي"], "fix": "علي بن الجعد", "who": "علي بن أبي طالب", "isn": "حدثنا علي بن الجعد، أخبرنا شعبة، عن أيوب، عن ابن سيرين، عن عبيدة، عن علي رضي الله عنه قال:", "m": "اقضوا كما كنتم تقضون، فإني أكره الاختلاف، حتى يكون للناس جماعة، أو أموت كما مات أصحابي.", "src": "رواه البخاري (3707).", "les": "لماذا نتبع؟ لنجتمع على الدين الحق: كتاب الله وسنة نبيه ﷺ، بفهم خير القرون.", "c": [["xor", ["up", 1, 2], ["up", 4, 0]], ["xor", ["ad", 4, 0], ["up", 2, 4]], ["if", ["up", 2, 1], ["fi", 3, 3]], ["xor", ["up", 2, 4], ["up", 1, 0]], ["xor", ["up", 4, 1], ["ad", 2, 3]]]}];
+function stage2(k){if(k>2)return screen(el("div","قرأتَ ثلاثة أسانيد","win"),...E.map(d=>el("div",d.les,"note")),btn("مراحل الجزء الثاني",menu2,"go"));
+const d=E[k],N=d.n.length;let put=Array(N).fill(null),sel=null,bad=false,done=false,step=0;
+const at=([t,a,b])=>t=="up"?"موضع "+d.n[a]+" فوق موضع "+d.n[b]:t=="ad"?"موضع "+d.n[a]+" فوق موضع "+d.n[b]+" مباشرة":d.n[a]+(t=="fi"?" أول السلسلة":" آخر السلسلة");
+const list=el("ul",""),chain=el("div","","isn"),cards=el("div","","acts"),say=el("div","اضغط اسمًا ثم موضعه. القرائن تتحدث عن مواضع السلسلة: أولها في الأعلى، والصحابي في آخرها.","note warn"),act=el("div","","acts"),mix=d.n.map((n,i)=>i).sort(()=>Math.random()-.5);
+list.style.listStyle="decimal";list.append(...d.c.map(([t,a,b])=>el("li",t=="if"?"إن كان "+at(a)+"، كان "+at(b)+".":"واحد فقط صحيح: "+at(a)+"، أو "+at(b)+".")));
+function draw(){[...list.children].forEach(c=>c.className="");chain.replaceChildren(...put.flatMap((v,i)=>{const q=btn(v==null?(i==0?"أول السلسلة":i==N-1?"قائل الأثر":"؟"):d.n[v],()=>{if(done)return;if(sel!=null){put=put.map(x=>x===sel?null:x);put[i]=sel;sel=null}else put[i]=null;bad=false;draw()},"slot2"+(done?" g":bad&&v!=null?(v==i?" g":" w"):""));if(v!=null)q.append(el("u",WHO[d.n[v]]),...(k<2?[el("u",d.t[v])]:[]));return i||d.fix?[el("i","↓ عن"),q]:[q]}));if(d.fix){const h=el("div",d.fix,"fixed");h.append(el("u",WHO[d.fix]),el("u","أخذ عن أتباع التابعين"));chain.prepend(h)}
+cards.replaceChildren(...mix.filter(i=>!put.includes(i)).map(i=>{const b=btn(d.n[i],()=>{sel=sel===i?null:i;draw()},"who"+(sel===i?" on":""));b.append(el("small",WHO[d.n[i]]),...(k<2?[el("u",d.t[i])]:[]));return b}))}
+act.append(btn("تحقّق",()=>{if(done)return;if(put.includes(null))return void(say.textContent="بقي موضع خالٍ.");if(put.every((v,i)=>v==i)){done=true;draw();say.textContent="أصبتَ، فاقرأ الإسناد الآن.";const a=el("div","","athar");a.append(el("b",d.isn),el("div","«"+d.m+"»"),el("small",d.src));act.replaceChildren(a,el("div",d.les,"note"),btn(k<2?"الإسناد التالي":"الخلاصة",()=>stage2(k+1),"go"))}else{bad=true;draw();say.textContent="الأخضر في موضعه، والأحمر ليس في موضعه."}},"go"),
+btn("طلب أمارة",()=>{if(done)return;
+// أمارات تدلّ على طريقة التفكير ولا تكشف موضعًا
+const pos=i=>put.indexOf(i),ev=([t,a,b])=>t=="up"?pos(a)<pos(b):t=="ad"?pos(b)-pos(a)==1:pos(a)==(t=="fi"?0:N-1),full=!put.includes(null);
+const bk=full?d.c.findIndex(([t,a,b])=>t=="if"?ev(a)&&!ev(b):ev(a)==ev(b)):-1;
+const tips=["ابدأ بما تعرفه قبل القرائن: الإسناد يبدأ غالبًا بالمتأخر وينتهي بالمتقدم، فانظر طبقة كل اسم.",
+"في قرينة «واحد فقط»: افرض أن شطرها الأول صحيح. فإن خالف الطبقات فهو باطل، والصحيح هو الشطر الثاني.",
+"من اتفقت طبقتهم لا تفصل الطبقات بينهم: جرّب أحد الترتيبين، ثم اعرضه على القرائن التي تذكرهم.",
+"كل شطر تيقنت من بطلانه يثبت لك صاحبه، فاستعمل ما ثبت في القرينة التالية."];
+if(k==2){tips[0]="أُخفيت الطبقات هنا: فابدأ بالصحابي، فموضعه معروف، ثم انظر ما تقوله القرائن عمّن حوله.";tips[1]="في قرينة «واحد فقط»: افرض أن شطرها الأول صحيح وتتبّع ما يلزم. فإن خالف قرينة أخرى فالصحيح هو الشطر الثاني.";tips[2]="ابدأ بالقرينة الشرطية أو بما يذكر الصحابي، فهي أضيق القرائن."}
+say.textContent=full?"اعرض ترتيبك على القرائن واحدةً واحدة، وعُدَّ في كل منها كم شطرًا صحّ.":tips[step++%tips.length]},"tips aid"));
+draw();screen(el("div","المرحلة 2: الإسناد "+(k+1)+" من 3"+(k==2?"، بلا طبقات":""),"note"),chain,list,cards,say,act,btn("⌂",menu2,"homebtn"))}
 // صفحة مراحل الجزء الثاني
 function menu2(){clearInterval(t);const list=el("div","","grid"),q=btn("",()=>part(0),"go door");q.append(el("b","المرحلة 1"));list.append(q);
-const lock=btn("",null,"go lock");lock.disabled=true;lock.append(el("b","المرحلة 2"),el("span","قريبًا"));lock.lastChild.insertAdjacentHTML("afterbegin",'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:4px"><path d="M6 3h12M6 21h12M8 3v3c0 3 4 4 4 6s-4 3-4 6v3M16 3v3c0 3-4 4-4 6s4 3 4 6v3"/></svg>');list.append(lock);screen(el("h1","هُمُ القَوْمُ"),hadithBox(),list,btn("الأجزاء",doors,"tips aid"))}
+const two=btn("",()=>stage2(0),"go door");two.append(el("b","المرحلة 2"));list.append(two);screen(el("h1","هُمُ القَوْمُ"),hadithBox(),list,btn("الأجزاء",doors,"tips aid"))}
 function doors(){clearInterval(t);const list=el("div","","grid");[["الجزء الأول",home],["الجزء الثاني",menu2]].forEach(([n,f])=>{const q=btn("",f,"go door gate");q.append(el("b",n));list.append(q)});screen(el("h1","هُمُ القَوْمُ"),hadithBox(),list,shareBtn())}
 function grown(depth,open,put,bad,tap,years){const d=el("div","","map own"),name=n=>years&&DY[n]?n+"\n"+yr(n):n;
 ROOTS.forEach((root,c)=>{const l=el("div","","lane l"+c);const top=el("span",name(root));top.append(el("u","صحابي"));l.append(top);
@@ -422,14 +449,9 @@ say.textContent=R.e[step-1];forced.forEach(([l,s,c])=>put[l+"-"+c]=LV[l][s]);dra
 else{say.textContent="اضغط اسمًا، ثم موضعه تحت شيخه.";act.append(btn("تحقّق",()=>{if(done)return;if(keys.some(x=>!put[x]))return void(say.textContent="بقي في الشجرة موضع خالٍ.");bad=keys.filter(x=>{const [r,c]=x.split("-");return put[x]!=LV[r][c]});bad.ok=keys.filter(x=>!bad.includes(x));
 if(bad.length){draw();say.textContent="الأخضر ✓ صواب، والأحمر ✕ خطأ. اضغط الأحمر لنزعه، وارجع إلى القرائن.";return}
 done=true;say.textContent="أصبتَ، ونمت شجرتك.";bad.ok=keys;draw();act.replaceChildren(next())},"go"));
-let n=0,lvl=0;
-// كل ضغطة خطوة واحدة: أيُّ القرائن، ثم ما يلزم منها
-const said=([l,m,c])=>l==0?SF[0][m]+" تحت "+GEN[c]:k==1?SF[1][m]+" تحت "+SF[0][c]:SF[1][m]+" في سلسلة "+GEN[c];
-const aid=btn("طلب أمارة",()=>{if(done)return;const placed=([l,m,c])=>put[l+"-"+c]==LV[l][m];
-while(n<R.p.length-1&&R.p[n][2].length&&R.p[n][2].every(placed)){n++;lvl=0}
-const [g,out,forced]=R.p[n];draw(g);
-if(!lvl){lvl=1;say.textContent="أمارة: انظر في "+nums(g)+".";aid.textContent="ماذا يلزم منها؟"}
-else{say.textContent=forced.length?"فيتعيّن: "+forced.map(said).join("، و")+".":"يسقط أن يكون "+said(out[0])+".";lvl=0;if(n<R.p.length-1)n++;aid.textContent="طلب أمارة"}},"tips aid");act.append(aid)}
+let n=0;
+const TIPS=["ابدأ بما لا شرط فيه: انظر ما يثبته، وما ينفيه.","إذا انتفى عن اسمٍ موضع، فعُدَّ المواضع الباقية له.","في الشرط: اسأل هل يمكن أن يقع جوابه؟ فإن لم يمكن، فشرطه لم يقع.","في «واحد فقط»: افرض أحد الشطرين، وتتبّع ما يلزم، فإن اصطدمت بقرينة فالفرض خطأ.","ما ثبت لك ضعه في الشجرة، ثم أعد قراءة القرائن في ضوئه."];
+const aid=btn("طلب أمارة",()=>{if(!done)say.textContent="أمارة: "+TIPS[n++%TIPS.length]},"tips aid");act.append(aid)}
 
 if(k==0&&!demo)act.append(btn("شاهِدْ حلًّا تجريبيًّا",()=>part(0,true),"tips demo"));
 draw();screen(el("div",demo?"حلٌّ تجريبي: شاهِدْ كيف تُفكّ":"المرحلة 1: "+TITLES[k],"note"),...(k==2?[el("div","القاعدة: كل تلميذ يأخذ عمّن في الصف الذي فوقه مباشرة، ولكل شيخ تلميذ واحد.","note warn rule1")]:[]),...(k==0&&!demo?[el("div","يمكنك أيضًا مشاهدة حلٍّ تجريبي من الزر الأصفر أسفل الشاشة.","note rule1 warn")]:[]),tree,list,cards,say,act,el("small","هذه بعض طرق الأخذ لا كلها؛ فقد يأخذ أحدهم عن غير من وُضع فوقه هنا.","fine"),btn("⌂",menu2,"homebtn"))}
